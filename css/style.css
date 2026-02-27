@@ -1,0 +1,154 @@
+/* Base Styles extracted from previous index.css */
+html {
+    scroll-behavior: smooth;
+}
+
+.font-script {
+    font-family: 'Great Vibes', cursive;
+}
+
+.font-serif {
+    font-family: 'Playfair Display', serif;
+}
+
+/* Custom scrollbar - purple theme */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #4a3a5a;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #7a5a9a;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #9b7cb6;
+}
+
+/* Animation for scroll indicator */
+@keyframes bounce-slow {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(10px);
+    }
+}
+
+.animate-bounce-slow {
+    animation: bounce-slow 2s ease-in-out infinite;
+}
+
+/* Music spin animation */
+@keyframes spin-slow {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.animate-spin-slow {
+    animation: spin-slow 6s linear infinite;
+}
+
+.animate-spin-slow.paused {
+    animation-play-state: paused;
+}
+
+/* Button segment styles from React App */
+.btn-segment {
+    padding-left: 1rem;
+    padding-right: 1rem;
+    padding-top: 0.5rem;
+    padding-bottom: 0.5rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    transition-property: all;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    transition-duration: 200ms;
+}
+
+.btn-segment.active {
+    background-color: white;
+    color: #581c87;
+    /* text-purple-900 */
+    box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+}
+
+.btn-segment:not(.active) {
+    color: #e9d5ff;
+    /* text-purple-200 */
+}
+
+.btn-segment:not(.active):hover {
+    color: #f3e8ff;
+    /* text-purple-100 */
+}
+
+/* Scroll Reveal Effects */
+.reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Input floating effect */
+.input-premium {
+    transition: all 0.3s ease;
+}
+
+.input-premium:focus {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px -5px rgba(126, 87, 194, 0.4);
+}
+
+/* Animated flower petal test for premium effect */
+.petals-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 10;
+}
+
+/* Subtle image pulse for the hero background */
+.image-pulse {
+    animation: gentlePulse 8s infinite alternate ease-in-out;
+}
+
+@keyframes gentlePulse {
+    0% {
+        transform: scale(1);
+    }
+
+    100% {
+        transform: scale(1.03);
+    }
+}
+
+/* Glassmorphism Panel for sections */
+.glass-panel {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+}
